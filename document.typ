@@ -10,7 +10,7 @@
   type: "bachelor",
   title: [Systematische Migration KI-generierter Web-Architekturen in sichere, lokale Desktop-Anwendungen unter Anwendung des Local-First-Paradigmas],
   author: "Joshua Ohans",
-  student-id: none,
+  student-id: 3683943,
   lang: "de",
   examiners: (
     [Prof. Dr. Matthias Teßmann],

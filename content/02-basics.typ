@@ -6,7 +6,6 @@
 
 KI-gestützte Entwicklungsplattformen (beispielsweise Replit oder Lovable) ermöglichen im Kontext dieser Arbeit die Generierung und iterative Überarbeitung von Anwendungscode auf Basis natürlicher Sprache.
 Das resultierende Softwareartefakt umfasst typischerweise den ausführbaren Programmcode, zugehörige Konfigurationen sowie notwendige Abhängigkeiten.
-Diese Systeme ordnen sich in ein neuartiges Programmierparadigma ein, das in der Fach- und Praxisdiskussion häufig unter dem Begriff des sogenannten _Vibe Coding_ zusammengefasst wird.
 
 Architektonisch basieren entsprechende Plattformen meist auf einem orchestrierenden KI-Agenten, welcher eingehende Nutzerprompts an spezialisierte Subagenten delegiert.
 Diese Subagenten interagieren mit Repositories, nutzen domänenspezifische Logiken und sind an geschlossene virtuelle Laufzeit- sowie Debugging-Umgebungen angebunden.
@@ -110,7 +109,7 @@ Architektonisch fungiert Drizzle ORM nicht als eigenständiger Datenbanktreiber,
 Für den Kontext dieser Arbeit sind insbesondere zwei Datenbankparadigmen relevant:
 
 + *Dateibasierte und eingebettete Systeme (SQLite):* Über Treiber wie `better-sqlite3` oder libSQL-basierte Lösungen (wie Turso) ermöglicht Drizzle ORM einen lokalen Datenzugriff innerhalb der Node.js-Laufzeitumgebung des Main-Prozesses @DrizzleSQLiteDrivers2026.
-+ *Client-Server-Datenbanksysteme (PostgreSQL):* Über native Treiber (wie `pg` oder `postgres.js`) bindet Drizzle ORM relationale PostgreSQL-Instanzen an @DrizzlePostgreSQLDrivers2026.
++ *Client-Server-Datenbanksysteme (PostgreSQL):* Über native Treiber wie `pg` oder `postgres.js` bindet Drizzle ORM relationale PostgreSQL-Instanzen an @DrizzlePostgreSQLDrivers2026.
 
 Durch diesen modularen Aufbau eignet sich Drizzle ORM für hybride Anwendungsszenarien, in denen statische Typsicherheit beim Zugriff auf unterschiedliche Datenbanksysteme gefordert ist.
 

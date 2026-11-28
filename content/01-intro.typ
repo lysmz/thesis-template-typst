@@ -5,7 +5,7 @@
 == Motivation und Relevanz
 
 KI-gestützte Entwicklungsplattformen wie Replit und Lovable bieten an, Anwendungen anhand natürlichsprachlicher Anforderungen zu erstellen und zu bearbeiten @ReplitAgentOverview2026 @LovableIntroduction2026.
-Damit können auch Personen ohne Programmiererfahrung einen lauffähigen Prototyp erzeugen @ReplitAgentOverview2026 @ReplitAppPrototype2026.
+Damit können auch Laien ohne Programmiererfahrung einen lauffähigen Prototyp erzeugen @ReplitAgentOverview2026 @ReplitAppPrototype2026.
 Wenn sie nur die sichtbaren Funktionen beurteilen, bleiben Eigenschaften der Implementierung wie Zugriffsschutz, Fehlerbehandlung und Wartbarkeit ungeprüft @MotaGama2026.
 
 Die Relevanz dieser Entwicklung reicht über die Erstellung kleiner Hobby-Werkzeuge hinaus: KI-gestützte Entwicklungsplattformen richten sich auch an Unternehmen und werben mit Anwendungen für den produktiven Einsatz, wie etwa die Unternehmensbeispiele auf der Website von Lovable zeigen @Lovable2026.
@@ -26,10 +26,10 @@ Für genau diese Klasse von Anwendungen fehlt bislang ein systematisches Vorgehe
 
 == Fallstudie und Zielsetzung
 
-Um diese Lücke zu schließen, entwickelt die vorliegende Arbeit einen methodischen Migrationspfad für die Migration KI-generierter Webanwendungen in sichere Local-First-Desktop-Anwendungen.
-Die Fallstudie ist der Studienplaner, eine deutschsprachige Studienverwaltungsanwendung. 
+Um diese Lücke zu schließen, entwickelt die vorliegende Arbeit einen methodischen framework-agnostischen Migrationspfad für die Migration KI-generierter Webanwendungen in sichere Local-First-Desktop-Anwendungen.
+Die Fallstudie ist der Studienplaner, eine Studienverwaltungsanwendung. 
 Der Webprototyp des Studienplaners wurde auf Replit erzeugt und wird in eine Electron-Anwendung migriert.
-Entscheidend ist dabei, wie dieser Prototyp entstanden ist: Er wurde bewusst so in Auftrag gegeben, wie es eine Person ohne technischen Hintergrund tun würde.
+Entscheidend ist dabei, wie dieser Prototyp entstanden ist: Er wurde bewusst so in Auftrag gegeben, wie es ein Laie tun würde.
 Die beiden ursprünglichen Prompts beschreiben in überwiegend alltagssprachlicher Form gewünschte Funktionen und Nutzungsszenarien, etwa einen persönlichen Stundenplan und die Zusammenarbeit in Studiengruppen.
 Sie enthalten auch Anforderungen an Anmeldung und Zugriffsschutz, machen jedoch keine Vorgaben zur Wahl eines UI-Frameworks oder einer konkreten Backend- oder Datenbanktechnologie (siehe @app:creation-prompts).
 Der Studienplaner ist damit keine von einem erfahrenen Entwickler gestaltete Anwendung, sondern eine authentisch laienhaft erzeugte, und repräsentiert so genau die Klasse von Artefakten, auf die der Migrationspfad abzielt.
@@ -46,7 +46,7 @@ Der weitere Aufbau der Arbeit orientiert sich an den Forschungsaktivitäten des 
 
 - *Kapitel 2* legt das theoretische Fundament der Arbeit: Es führt in KI-gestützte Entwicklungsplattformen sowie API-Verträge ein, analysiert die Electron-Laufzeit unter Sicherheitsgesichtspunkten und behandelt lokale Datenhaltung sowie Local-First-Architekturen.
 - *Kapitel 3* erläutert die Orientierung an DSR und den Forschungsaktivitäten nach Peffers et al. sowie das konkrete Vorgehen der Untersuchung.
-- *Kapitel 4* widmet sich der Problem- und Kontextanalyse: Es analysiert bestehende KI-gestützte Entwicklungsplattformen (u. a. Replit, Lovable) und leitet die Anforderungen an die Electron-Anwendung und den Migrationspfad ab.
+- *Kapitel 4* widmet sich der Problem- und Kontextanalyse: Es analysiert bestehende KI-gestützte Entwicklungsplattformen und leitet die Anforderungen an die Electron-Anwendung und den Migrationspfad ab.
 - *Kapitel 5* dokumentiert die Migration des Webprototyps zur Electron-Anwendung und leitet daraus die Empfehlungen des Migrationspfads ab.
 - *Kapitel 6* evaluiert und demonstriert den entwickelten Migrationspfad anhand einer empirischen Fallstudie.
 - *Kapitel 7* bündelt die zentralen Ergebnisse, diskutiert Entscheidungen, Beitrag und Grenzen des Migrationspfads und schließt mit einem Ausblick auf weiterführende Untersuchungen und die Weiterentwicklung der Anwendung.
