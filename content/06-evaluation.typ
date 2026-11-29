@@ -107,7 +107,7 @@ Hier lässt sich der Aufruf von der Benutzeroberfläche über die Schnittstelle 
         table.header([*Kriterium*], [*Prüfung*], [*Ergebnis*]),
         [Getrennte Verantwortlichkeiten],
         [Benutzeroberfläche, Geschäftslogik und Datenzugriff am Verarbeitungspfad der Notenverwaltung zuordnen.],
-        [Die Aufgaben sind auf Oberflächenkomponenten, Services und Repositories verteilt.],
+        [Die Verantwortlichkeiten sind auf Oberflächenkomponenten, Services und Repositories verteilt.],
         [Unabhängig prüfbare Geschäftslogik],
         [Geschäftslogik der Notenverwaltung ohne Bedienung der Benutzeroberfläche testen.],
         [Alle acht Tests bestanden, unter anderem zu Notenwerten, gewichteter Statistik, Benutzerzuordnung und Import.],
@@ -175,9 +175,9 @@ Neben dem erfolgreichen Abruf wurden wiederholte Aktualisierungen, Verbindungsfe
 Der externe Dienst wird damit für die Aktualisierung benötigt.
 Ein bereits vorhandener Katalogbestand kann unabhängig von seiner Erreichbarkeit verwendet werden.
 
-=== Kollaborative Aufgabenänderungen <sec:collaborative-task-evaluation>
+=== Kollaborative _Aufgabenänderungen_ <sec:collaborative-task-evaluation>
 
-Die Aufgabenprüfung unterscheidet lokale Speicherung, spätere Übermittlung und die Anzeige der Änderung beim anderen beteiligten Konto.
+Die Prüfung des Funktionsbereichs _Aufgaben_ unterscheidet lokale Speicherung, spätere Übermittlung und die Anzeige der Änderung beim anderen beteiligten Konto
 @tab:collaborative-task-results zeigt, welche Aufgabenänderungen lokal erhalten blieben und nach Wiederverbindung beim anderen Konto ankamen.
 
 #block[
@@ -195,7 +195,7 @@ Die Aufgabenprüfung unterscheidet lokale Speicherung, spätere Übermittlung un
         [Während einer bestehenden Supabase-Kollaborationssitzung die Verbindung trennen, eine gemeinsame Gruppenaufgabe anlegen und die Ansicht erneut öffnen.],
         [Die Aufgabe wurde lokal gespeichert und erneut angezeigt.],
         [Änderung übertragen],
-        [Verbindung wiederherstellen und die Aufgaben beim anderen Konto prüfen.],
+        [Verbindung wiederherstellen und die _Aufgaben_ beim anderen Konto prüfen.],
         [Die zuvor offline angelegte Aufgabe wurde dort übernommen und angezeigt.],
         [Ausstehende Änderung erhalten],
         [Eine weitere Aufgabe offline anlegen, Anwendung beenden und nach Wiederverbindung erneut anmelden.],
@@ -209,7 +209,7 @@ Die Aufgabenprüfung unterscheidet lokale Speicherung, spätere Übermittlung un
   ) <tab:collaborative-task-results>
 ]
 
-Aufgaben können während einer bestehenden Supabase-Kollaborationssitzung ohne Verbindung bearbeitet werden.
+_Aufgaben_ können während einer bestehenden Supabase-Kollaborationssitzung ohne Verbindung bearbeitet werden.
 Nach einem Anwendungsneustart ist eine erneute Anmeldung mit dem Supabase-Benutzerkonto erforderlich; anschließend stehen die gespeicherten Änderungen wieder zur Verfügung und werden übertragen.
 
 Ergänzend wurden die Online-Abläufe für Gruppen und Einladungen geprüft.
@@ -250,7 +250,7 @@ Diese Unterscheidung wird durch die beobachteten Abläufe und Rückmeldungen nac
 == Wirkung der Sicherheitsmaßnahmen <sec:security-evaluation>
 
 Die Sicherheitsprüfung folgt der im @sec:requirements festgelegten Anforderung A7 und der in @sec:app-hardening beschriebenen Checkliste.
-Alle 20 Empfehlungen wurden auf ihre Anwendbarkeit geprüft @ElectronSecurity2026.
+Alle 20 Empfehlungen wurden auf ihre Anwendbarkeit geprüft.
 Die Betrachtung der Einstellungen und Schnittstellen wurde durch automatisierte Tests, Kontrollen der gebauten Anwendung und ausgewählte manuelle Laufzeitversuche ergänzt.
 Die für die Eingabevalidierung, die Textdarstellung und die CSP verwendeten DevTools-Befehle sowie die zugehörigen Konsolenausgaben sind in @app:devtools-pruefungen dokumentiert.
 @tab:security-runtime-results fasst ausgewählte Prüfungen vom Umgang mit Eingaben bis zur Kontrolle des installierten Anwendungspakets zusammen.
@@ -309,7 +309,7 @@ Die geprüften Funktionen decken die in @ch:analysis ausgewählten Verarbeitungs
         align: left,
         table.header([*Verarbeitungsmuster*], [*Geprüftes Beispiel*], [*Ansatz für weitere Funktionen*]),
         [Lokale CRUD-Verarbeitung], [Noten, Kalender und Stundenplan],
-        [Benutzeroberfläche, Geschäftslogik und Datenzugriff übernehmen getrennte Aufgaben.],
+        [Benutzeroberfläche, Geschäftslogik und Datenzugriff übernehmen getrennte Verantwortlichkeiten.],
         [Dateiimport], [iCal-Import und CSV-Notenimport],
         [Dateiauswahl, Prüfung und Übernahme können auf weitere Eingabeformate übertragen werden.],
         [Einseitige Datenübernahme], [Studiengangskatalog],

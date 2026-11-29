@@ -24,7 +24,7 @@
   let entries = p("glossary")
   if entries != none and entries.at("glossary", default: none) != none {
     frontmatter-heading(t("glossary"))
-    print-glossary(to-glossary-entries(entries.glossary))
+    print-glossary(to-glossary-entries(entries.glossary), show-all: true)
   }
 }
 

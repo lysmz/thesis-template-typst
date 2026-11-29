@@ -33,7 +33,7 @@ Entscheidend ist nicht allein das verwendete Frontend-Framework, sondern die Bes
 ) <tab:platform-comparison>
 
 Die Entwicklung und Prüfung eines allgemeinen Migrationspfads für beide Fälle würde den Umfang dieser Arbeit überschreiten.
-Die praktische Untersuchung wird daher auf den Webprototyp Studienplaner begrenzt.
+Die praktische Untersuchung wird daher auf den Webprototyp der Replit-Platform begrenzt.
 Der resultierende Migrationspfad kann potenziell übertragbare Prinzipien aufzeigen, wird jedoch nicht als validierte Lösung für beliebige Frameworks oder Plattformen ausgegeben.
 
 == Funktionen und Architektur des Webprototyps <sec:starting-artifact>
@@ -71,7 +71,7 @@ Der Funktionsumfang der Webanwendung ergibt sich aus den ursprünglichen Erstell
   caption: [Funktionsumfang des Webprototyps auf Grundlage der ursprünglichen Erstellungs-Prompts.],
 ) <tab:feature-scope>
 
-Zu den Online-Anbindungen der Webanwendung gehören die Bereitstellung der Studiengänge und zugehörigen Module über das Backend sowie die gemeinsame Nutzung von Aufgaben und weiteren Inhalten im Funktionsbereich Studiengruppen.
+Zu den Online-Anbindungen der Webanwendung gehören die Bereitstellung der Studiengänge und zugehörigen Module über das Backend sowie die gemeinsame Nutzung von _Aufgaben_ und weiteren Inhalten im Funktionsbereich Studiengruppen.
 
 === Technische Komponenten und Repository-Struktur
 
@@ -107,7 +107,7 @@ Der exemplarische Route-Handler verbindet HTTP-Verarbeitung, fachliche Auswahl u
 === Lokale Funktionen und exemplarische Online-Anbindungen
 
 Für die Untersuchung werden Funktionen mit vergleichbaren Verarbeitungspfaden gemeinsam betrachtet.
-Die Funktionsbereiche Noten, Kalender und Stundenplan beruhen im Kern auf dem Anlegen, Lesen, Ändern und Löschen persistenter Anwendungsdaten und werden deshalb als lokale CRUD-Verarbeitung zusammengefasst.
+Die Funktionsbereiche Noten, Kalender und Stundenplan beruhen im Kern auf dem Anlegen, Lesen, Ändern und Löschen persistenter Anwendungsdaten und werden deshalb als CRUD-Verarbeitung zusammengefasst.
 Für diese Funktionen wird bei der Migration eine lokale Verarbeitung vorgesehen.
 CSV- und iCal-Importe bilden eine weitere Gruppe, da sie jeweils das Einlesen, Parsen, Validieren und Speichern externer Dateien erfordern.
 
@@ -180,7 +180,7 @@ Der Nachweis umfasst die lokale Verarbeitung ohne Netzwerkverbindung und das ern
 === A6: Kollaborative Synchronisation im Funktionsbereich Studiengruppen
 
 Gemeinsame Gruppenaufgaben werden als exemplarischer Synchronisationsfall gewählt, da mehrere Beteiligte denselben Datenbestand bearbeiten und Änderungen auch ohne unmittelbare Netzwerkverbindung lokal erfassen können sollen.
-Aufgabenänderungen müssen lokal verarbeitet und bei vorhandener Verbindung synchronisiert werden können.
+Änderungen an Gruppenaufgaben müssen lokal verarbeitet und bei vorhandener Verbindung synchronisiert werden können.
 Lokale Speicherung, anschließende Übermittlung und die Übernahme entfernter Änderungen sind getrennt nachzuweisen.
 Gruppenerstellung und Einladungen gehören zum Kernumfang; ihre Online-Voraussetzungen sind auszuweisen.
 

@@ -14,6 +14,84 @@ acronyms:
     long: System Package Data Exchange#sym.copyright
 
 glossary:
-  library:
-    short: library
-    description: A collection of pre-compiled routines that a program can use
+  fachliche-regeln:
+    short: Fachliche Regeln
+    description: >-
+      Inhaltliche Vorgaben dafür, welche Daten und Handlungen in der Anwendung zulässig sind und wie Ergebnisse berechnet werden.
+      Eine fachliche Regel legt beispielsweise fest, dass der Notendurchschnitt nach ECTS gewichtet wird.
+      Die Geschäftslogik setzt diese Regeln technisch um.
+  geschaeftslogik:
+    short: Geschäftslogik
+    description: >-
+      Der Teil der Anwendung, der fachliche Regeln durch Prüfungen, Entscheidungen und Berechnungen umsetzt.
+      Im Studienplaner liegt die Geschäftslogik hauptsächlich in den Services.
+      Für das Lesen und Speichern der benötigten Daten verwenden diese die Datenzugriffsschicht.
+  datenzugriff:
+    short: Datenzugriff
+    description: >-
+      Das Lesen, Anlegen, Ändern und Löschen gespeicherter Daten.
+      Im Studienplaner übernehmen hauptsächlich die Repositories diese Verantwortung.
+      Während die Geschäftslogik beispielsweise einen Notendurchschnitt berechnet, stellt der Datenzugriff die dafür benötigten Notendatensätze bereit.
+  aufrufweg:
+    short: Aufrufweg
+    description: >-
+      Die technische Kette der Komponenten und Schnittstellen, über die ein Aufruf weitergegeben wird.
+      Ein lokaler Aufruf kann beispielsweise vom Renderer über Preload-Schnittstelle, IPC, API-Dispatcher und Handler bis zum Service und Repository gelangen.
+      Der Begriff beschreibt, welche Komponenten beteiligt sind.
+  verarbeitungspfad:
+    short: Verarbeitungspfad
+    description: >-
+      Der vollständige Ablauf einer konkreten Operation einschließlich Eingabeprüfung, Geschäftslogik, Datenzugriff und Ergebnisbehandlung.
+      Beim Anlegen einer Note umfasst er beispielsweise das Prüfen der Eingabe, die Zuordnung zum Benutzerkonto, das Speichern und die Aktualisierung der Anzeige.
+      Der Aufrufweg beschreibt die technische Komponentenkette innerhalb dieses Ablaufs.
+  datenbestand:
+    short: Datenbestand
+    description: >-
+      Eine zusammengehörige Menge von Daten, beispielsweise die lokal gespeicherten Module eines Studiengangs.
+      Der Datenbestand bezeichnet den Inhalt einer Datenbank oder eine Teilmenge davon.
+      Die Datenbank bezeichnet dagegen die technische Struktur, in der diese Daten gespeichert und verwaltet werden.
+  funktionsbereich:
+    short: Funktionsbereich
+    description: >-
+      Ein zusammengehöriger Teil der Anwendung, der mehrere einzelne Funktionen bündelt.
+      Der Funktionsbereich Stundenplan umfasst beispielsweise das Hinzufügen und Entfernen von Kursen sowie die Auswahl von Presets.
+      Ein Funktionsbereich kann Komponenten der Benutzeroberfläche, Geschäftslogik und Datenzugriffsschicht umfassen.
+  aufgaben-funktionsbereich:
+    short: Aufgaben (Funktionsbereich)
+    description: >-
+      Teil des Studiengruppen-Features, in dem Gruppenaufgaben verwaltet werden.
+      Die Hervorhebung _Aufgaben_ kennzeichnet den Namen dieses Funktionsbereichs.
+      Aufgabenänderungen sind Mutationen an den Daten, die in diesem Funktionsbereich verwaltet werden.
+      Allgemeine Tätigkeiten oder Zuständigkeiten, beispielsweise die Aufgaben eines Repositorys, werden ohne diese Hervorhebung beschrieben.
+  gruppenaufgabe:
+    short: Gruppenaufgabe
+    description: >-
+      Ein im Funktionsbereich _Aufgaben_ verwalteter Eintrag mit Angaben wie Titel, Fälligkeit, zuständiger Person und Bearbeitungsstatus.
+      Eine Änderung an einer Gruppenaufgabe betrifft beispielsweise ihren Titel oder Erledigungsstatus.
+      Anlegen, Bearbeiten und Löschen werden als unterschiedliche Vorgänge benannt.
+  ipc-transport:
+    short: IPC-Transport
+    description: >-
+      Die technische Übermittlung von Nachrichten zwischen Prozessen der Electron-Anwendung.
+      Darüber werden beispielsweise Anfragen und Ergebnisse zwischen Renderer und Main-Prozess ausgetauscht.
+      Der IPC-Transport bildet einen Kommunikationsabschnitt des Aufrufwegs.
+      #link("https://www.electronjs.org/docs/latest/tutorial/ipc")[Electron-Dokumentation]
+  ipc-eingang:
+    short: IPC-Eingang
+    description: >-
+      Eine Annahmestelle im Main-Prozess, an der eingehende IPC-Aufrufe entgegengenommen werden.
+      Die Anwendung besitzt getrennte IPC-Eingänge für API- und Kollaborationsaufrufe.
+      Der IPC-Transport übermittelt die Anfrage; der IPC-Eingang nimmt sie zur weiteren Prüfung und Verarbeitung entgegen.
+  rpc-aufruf:
+    short: RPC-Aufruf
+    description: >-
+      Ein Funktions- oder Operationsaufruf, dessen Ausführung über eine Kommunikationsgrenze hinweg angefordert wird, beispielsweise in einem anderen Prozess oder auf einem entfernten Server.
+      Der Begriff beschreibt das Aufrufprinzip.
+      Der Transport bezeichnet dagegen den Mechanismus, über den Anfrage und Ergebnis übermittelt werden.
+  supabase-rpc-aufruf:
+    short: Supabase-RPC-Aufruf
+    description: >-
+      Ein RPC-Aufruf einer in der Supabase-PostgreSQL-Datenbank hinterlegten Funktion über die Supabase-API.
+      In der Anwendung werden solche Aufrufe beispielsweise für die Profilsuche und direkte Kontoeinladungen verwendet.
+      Sie richten sich an das entfernte Backend und sind von den lokalen IPC-Aufrufen zwischen Electron-Prozessen zu unterscheiden.
+      #link("https://supabase.com/docs/reference/javascript/rpc")[Supabase-Dokumentation]

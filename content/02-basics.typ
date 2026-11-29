@@ -22,7 +22,7 @@ Ob darüber hinaus Sicherheitsvorgaben (wie das Prinzip der geringsten Rechte be
 Ein API-Vertrag definiert formal die angebotenen Operationen einer Schnittstelle sowie die erwarteten Datenstrukturen für Anfragen und Antworten.
 Einen etablierten Standard stellt hierbei die OpenAPI-Spezifikation dar, welche HTTP-basierte Programmierschnittstellen sprachunabhängig – typischerweise im YAML- oder JSON-Format – abbildet.
 Ein entsprechendes Dokument beschreibt unter anderem Endpunkte, HTTP-Methoden, Parameter, Statuscodes sowie wiederverwendbare Datenschemata.
-Über die reine Dokumentation hinaus dient die formale Schnittstellenbeschreibung als Grundlage für die automatisierte Generierung nachgelagerter Softwareartefakte und fungiert somit als einheitliche Integrationsbasis zwischen verteilten Komponenten @OpenApi310.
+Über die reine Dokumentation hinaus dient der API-Vertrag als Grundlage für die automatisierte Generierung typsicheren Programmcodes und fungiert somit als einheitliche Integrationsbasis zwischen verteilten Komponenten @OpenApi310.
 
 Werkzeuge zur automatisierten Codegenerierung wie Orval übersetzen OpenAPI-Spezifikationen in typsicheren Programmcode für Frontend- und Backend-Architekturen @OrvalOverview2026 @OrvalHono2026.
 Neben der Reduktion von repetitivem Integrationscode (_Boilerplate Code_) minimiert dieses Vorgehen bei konsistenter Anwendung typische Schnittstellendivergenzen (_Schema Mismatches_), indem Änderungen an der Schnittstellendefinition direkt über das Typsystem in den konsumierenden Anwendungen abgebildet und validiert werden @OrvalOverview2026 @TypeScriptBasics2026.
@@ -44,7 +44,7 @@ Getrennte Prozesse begrenzen für sich genommen noch nicht die verfügbaren Syst
 Ist die Node.js-Integration im Renderer aktiviert, wird dessen Sandboxing deaktiviert. 
 Gelingt es Angreifenden beispielsweise über Cross-Site Scripting (XSS) oder manipulierte externe Inhalte, Schadcode im Renderer auszuführen, können verfügbare Node.js-APIs eine _Remote Code Execution_ (RCE) auf Ebene des Host-Betriebssystems ermöglichen @ElectronSecurity2026.
 
-Um diesen Angriffsvektoren zu begegnen, beschreiben die _Electron-Sicherheitsrichtlinien (Electron Security Guidelines)_ @ElectronSecurity2026 empfohlene Schutzmaßnahmen für die Electron-Laufzeit.
+Um solchen Angriffsvektoren zu begegnen, beschreiben die _Electron-Sicherheitsrichtlinien (Electron Security Guidelines)_ @ElectronSecurity2026 empfohlene Schutzmaßnahmen für die Electron-Laufzeit.
 Zu den zentralen Maßnahmen zählen das Deaktivieren der Node.js-Integration im Renderer, das Aktivieren von Sandboxing und _Kontextisolation (Context Isolation)_, restriktive Navigationsregeln und eine _Content Security Policy_ (CSP) sowie die Validierung sämtlicher IPC-Nachrichten und die IPC-Absenderprüfung. 
 Sandboxing beschränkt die Systemzugriffe des Renderer-Prozesses; Kontextisolation trennt den JavaScript-Kontext der Webseite vom Kontext des Preload-Skripts.
 Die Richtlinien heben insbesondere hervor, dass die Exposition nativer Systemfähigkeiten gegenüber potenziell unsicherem Web-Code ein erhebliches Sicherheitsrisiko der Plattform darstellt.
@@ -53,10 +53,10 @@ Die Richtlinien heben insbesondere hervor, dass die Exposition nativer Systemfä
 
 Eine Electron-Anwendung kann ihre Benutzeroberfläche aus lokal ausgelieferten HTML-, JavaScript- und CSS-Dateien laden.
 Neben dem direkten Laden über `file://` unterstützt Electron anwendungseigene URL-Schemata, deren Anfragen ein im Main-Prozess registrierter Protokollhandler beantwortet.
-Eine Adresse wie `app://bundle/index.html` kann so auf eine lokale Anwendungsdatei abgebildet werden, ohne einen HTTP-Server zu starten.
+Mit einer Adresse wie `app://bundle/index.html` kann so auf eine lokale Anwendungsdatei referenziert werden.
 `app` ist dabei ein frei gewählter Schemaname, dessen Verhalten die Anwendung festlegt @ElectronProtocol2026.
 
-Der Handler bildet einen kontrollierbaren Zugang zu den lokalen Ressourcen: Die Anwendung kann festlegen, welche Adressen auf welche Dateien zugreifen dürfen.
+Der Protokollhandler bildet einen kontrollierbaren Zugang zu den lokalen Ressourcen: Die Anwendung kann festlegen, welche Adressen auf welche Dateien zugreifen dürfen.
 Dazu müssen angeforderte Pfade gegen das vorgesehene Renderer-Ressourcenverzeichnis geprüft werden.
 Eigenschaften wie die Behandlung als sicheres oder standardkonformes Schema werden bei der Registrierung ausdrücklich konfiguriert; sie ergeben sich nicht aus dem Namen @ElectronProtocol2026.
 
@@ -67,7 +67,7 @@ Im regulären Browserbetrieb kann ein Webserver beim direkten Aufruf oder Neulad
 Eine entsprechende Rewriting-Regel ordnet beispielsweise den Pfad `/settings` dieser Einstiegsdatei zu (_Fallback-Routing_).
 Das clientseitige Skript wertet anschließend den angeforderten Pfad aus und stellt die zugehörige Ansicht im DOM dar @ReactRouterSpa2026.
 
-In Electron lassen sich die Frontend-Ressourcen dagegen direkt über `file://` von der Festplatte laden, etwa mit `win.loadFile('dist/index.html')` @ElectronFirstApp2026.
+In Electron lassen sich die Frontend-Ressourcen dagegen direkt über `file://` oder `app://`  von der Festplatte laden, etwa mit `win.loadFile('dist/index.html')` @ElectronFirstApp2026.
 Dabei steht keine serverseitige Fallback-Regel zur Verfügung.
 Eine pfadbasierte Route kann beim Neuladen deshalb auf eine nicht vorhandene lokale Datei verweisen und einen Ladefehler verursachen, obwohl der vorherige Seitenwechsel innerhalb der bereits geladenen Anwendung funktioniert hat.
 
@@ -80,11 +80,11 @@ Bei `app://bundle/index.html#/settings` liefert der Protokollhandler die `index.
 
 === Paketierung und Electron Fuses <sec:theory-electron-fuses>
 
-Electron-Anwendungen bündeln ihren Programmcode und ihre Ressourcen häufig in einem ASAR-Archiv (`app.asar`).
+Electron-Anwendungen bündeln ihren Programmcode und ihre Ressourcen häufig in einem _ASAR-Archiv_ (`app.asar`).
 Electron behandelt dessen Inhalt für viele Dateizugriffe wie ein virtuelles Verzeichnis.
 Bestimmte native Module benötigen dagegen reale Dateipfade und werden deshalb außerhalb des Archivs mitgeliefert @ElectronAsar2026.
 
-Electron Fuses sind Schalter in der Electron-Binary, mit denen beim Paketieren Funktionen aktiviert oder deaktiviert werden können.
+_Electron Fuses_ sind Schalter in der Electron-Binary, mit denen beim Paketieren Funktionen aktiviert oder deaktiviert werden können.
 Dadurch lassen sich unbenötigte Fähigkeiten der ausgelieferten Laufzeit begrenzen.
 Beispielsweise steuert `RunAsNode`, ob die Anwendung über die Umgebungsvariable `ELECTRON_RUN_AS_NODE` als Node.js-Prozess gestartet werden kann @ElectronFuses2026.
 
@@ -146,4 +146,4 @@ Supabase ist eine quelloffene _Backend-as-a-Service_-Plattform (BaaS) @SupabaseA
 Ihre PostgreSQL-Datenbank dient als zentrale Backend-Datenbank und Replikationsquelle.
 Den Kern bildet eine vollwertige PostgreSQL-Instanz @SupabaseDatabase2026.
 Durch die native Unterstützung des PostgreSQL-WAL und des `pgoutput`-Plugins ermöglicht Supabase die direkte Anbindung von Synchronisationsdiensten wie PowerSync @PostgreSQLLogicalReplication2026 @PowerSyncSupabase2026.
-Gleichzeitig stellt die Plattform automatisierte Schnittstellen und Authentifizierungsmechanismen bereit, womit sie als standardisiertes Backend für die persistente Datenhaltung und Mandantentrennung dient @SupabaseRestApi2026 @SupabaseAuth2026 @SupabaseRowLevelSecurity2026.
+Gleichzeitig stellt die Plattform automatisierte Schnittstellen (_REST-APIs_) und Authentifizierungsmechanismen (_Supabase Auth_) bereit, womit sie als standardisiertes Backend für die persistente Datenhaltung und Mandantentrennung dient @SupabaseRestApi2026 @SupabaseAuth2026 @SupabaseRowLevelSecurity2026.

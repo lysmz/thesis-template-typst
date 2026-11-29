@@ -22,7 +22,7 @@ Jede Phase endet mit einem Kontrollpunkt; Sicherheitsanforderungen fließen bere
     [Offline-Kernfunktionen mit lokaler Datenhaltung und begrenzter IPC-Kommunikation.],
     [Kernabläufe ohne Netzwerk ausführen; Änderungen nach Neustart erneut lesen.],
     [2],
-    [Synchronisierte Aufgaben und Online-Anbindungen.],
+    [Synchronisierte _Aufgaben_ und Online-Anbindungen.],
     [Lokale Speicherung, spätere Übermittlung und Verhalten bei Netzwerkausfall unterscheiden.],
     [3],
     [Geprüfte Härtung],
@@ -47,8 +47,8 @@ Für Electron sprach die unmittelbare Ausführung der übernommenen Backend-Komp
 
 Das Zielprojekt wurde mit der `react-ts`-Vorlage von electron-vite initialisiert @ElectronViteGettingStarted2026.
 Damit blieb die im Replit-Frontend verwendete Kombination aus React, TypeScript und Vite erhalten.
-Die `react-ts`-Vorlage enthält bereits React und TypeScript. 
-Die React-Anleitung von Electron Forge baut auf der TypeScript-Webpack-Vorlage auf und ergänzt React nachträglich @ElectronForgeReact2026.
+Die React-Anleitung von Electron Forge baut alternativ auf der TypeScript-Webpack-Vorlage auf und ergänzt React nachträglich @ElectronForgeReact2026.
+Sie wurde nicht weiter verfolgt.
 
 Anschließend wurden die Drizzle-Schemadefinitionen für Benutzer, Stundenpläne, Studiengänge, Gruppen, Noten, Termine und das Aktivitätsprotokoll samt Exportmodul nach `src/main/db/schema` übernommen.
 Eine lokale SQLite-Datei bildet die lokale Kerndatenbank und ersetzt die PostgreSQL-Verbindung des Webprototyps; `DATABASE_URL` entfiel für die lokale Datenhaltung.
@@ -61,7 +61,7 @@ Ausgeliefert werden die Migrationen zur Einrichtung und Aktualisierung ihres Sch
 
 === Anpassung der Tabellen und Datenbankabhängigkeiten an SQLite
 
-Die Übernahme der bestehenden Schemadefinitionen erforderte Anpassungen, da diese auf PostgreSQL-spezifische Datentypen und Tabellenkonstruktoren aufbauten. Um das in @ch:analysis festgelegte Ziel eines minimalen Refactoring-Aufwands zu erreichen, wurden die Konstrukte durch entsprechende SQLite-Äquivalente ersetzt, während fachliche Tabellen- und Spaltennamen, Pflichtfelder sowie Standardwerte unverändert blieben.
+Die Übernahme der bestehenden Schemadefinitionen erforderte Anpassungen, da diese auf PostgreSQL-spezifische Datentypen und Tabellenkonstruktoren aufbauten. Um das in @ch:analysis festgelegte Ziel eines möglichst kleinen Refactoring-Aufwands zu erreichen, wurden die Konstrukte durch entsprechende SQLite-Äquivalente ersetzt, während fachliche Tabellen- und Spaltennamen, Pflichtfelder sowie Standardwerte unverändert blieben.
 
 Auf Treiberebene wurde die PostgreSQL-Bibliothek `pg` für die lokale Datenhaltung durch `@libsql/client` abgelöst. Drizzle ORM blieb dabei als einheitliche Abstraktionsschicht für das Schema und den Datenzugriff erhalten.
 
@@ -325,7 +325,7 @@ Das Skript `scripts/openapi-ipc/generate.ts` legt die Zielverzeichnisse an und s
 Über das `package.json`-Skript `api:generate` wird dieser Ablauf manuell oder im Build angestoßen; `api:check` (`--check`) validiert im Rahmen der CI, ob die im Repository liegenden Dateien exakt dem aktuellen Stand der `openapi.yaml` entsprechen.
 === IPC-Transport, Preload-Schnittstelle und API-Dispatcher
 
-Zur Laufzeit vermittelt ein typisierter RPC-Aufruf zwischen Renderer und Main-Prozess.
+Zur Laufzeit vermittelt ein typisierter RPC-Aufruf (_remote procedure call_) zwischen Renderer und Main-Prozess.
 @fig:ipc-dispatcher-flow zeigt den Aufrufweg und die Verarbeitung im zentralen API-Dispatcher.
 
 #figure(
@@ -371,8 +371,6 @@ Die `package.json` des Electron-Projekts wurde um die Komponenten- und Hilfsbibl
 
 Die bisherigen API-Aufrufe über `@workspace/api-client-react` wurden in den Seiten und im Layout durch `@/api` ersetzt, welches die IPC-basierten Hooks und Typen exportiert.
 Da der IPC-Codegenerator die Schnittstellensignaturen beibehielt (siehe @sec:api-contract-migration), blieben etablierte Aufrufmuster wie `useListEvents(monthParams)` oder Mutationen mit `{ data: ... }` syntaktisch intakt.
-
-Im selben Zuge wurden ungenutzte Imports, Variablen und Zustände entfernt.
 
 Für die Navigation nutzt die Anwendung weiterhin wouter.
 Anstelle des webbasierten Basispfads (`import.meta.env.BASE_URL`) wurde der Router über `useHashLocation` aus `wouter/use-hash-location` eingebunden (`<WouterRouter hook="{useHashLocation}">`).
@@ -646,7 +644,7 @@ Für die Replikation aus dem Backend wurden die Tabellen der PostgreSQL-Publicat
 Die SQL-Abfragen der Sync Streams bestimmen, welche Teilmengen PowerSync an die jeweiligen Clients repliziert @PowerSyncStreams2026. Im Demonstrator sind die Abfragen in `sync-streams-v4.yaml` konfiguriert. 
 Die Berechtigungen für Schreibzugriffe prüft das Backend.
 
-@lst:collaboration-stream illustriert die Definition des Aufgaben-Sync-Streams: Die Pseudofunktion `auth.user_id()` liefert die Identität des authentifizierten Clients. Über eine Unterabfrage (`user_groups`) werden dessen aktive Gruppenmitgliedschaften ermittelt, woraufhin die Replikation auf Aufgaben dieser Gruppen beschränkt wird. Weitere Sync Streams steuern die Verteilung von Gruppenmetadaten, Profilen und Einladungen.
+@lst:collaboration-stream illustriert die Definition des _Aufgaben_-Sync-Streams: Die Pseudofunktion `auth.user_id()` liefert die Identität des authentifizierten Clients. Über eine Unterabfrage (`user_groups`) werden dessen aktive Gruppenmitgliedschaften ermittelt, woraufhin die Replikation auf _Aufgaben_ dieser Gruppen beschränkt wird. Weitere Sync Streams steuern die Verteilung von Gruppenmetadaten, Profilen und Einladungen.
 
 #figure(
   block(width: 100%, inset: 8pt, fill: luma(246), radius: 2pt, {
@@ -894,21 +892,25 @@ Bei der Prüfung wurden neben den bereits vorhandenen Schutzmaßnahmen mehrere S
 Die folgenden Änderungen betrafen das Laden lokaler Inhalte, die IPC-Absenderprüfung, externe Verbindungen und die Konfiguration des Anwendungspakets.
 
 Die bisherige Auslieferung über `file://` wurde durch das anwendungseigene URL-Schema `app:` ersetzt, dessen Grundlagen in @sec:theory-electron-protocols erläutert sind.
-Sein Protokollhandler liefert ausschließlich Dateien innerhalb des gebauten Renderer-Ressourcenverzeichnisses aus.
-Neben der syntaktischen Pfadprüfung wird der tatsächlich aufgelöste Dateipfad geprüft, damit auch Verknüpfungen keinen Zugriff außerhalb des Renderer-Ressourcenverzeichnisses eröffnen.
-Die Dokumentpolicy erlaubt im Paket ausschließlich das vorgesehene Dokument unter `app://bundle/index.html`; dessen Hash-Routen bleiben nutzbar.
-Navigation, Berechtigungsprüfung und IPC-Absenderprüfung beziehen sich auf diese Dokumentpolicy.
-Assetadressen erhalten dadurch keine Freigabe als IPC-Dokument.
-Die bisherige Möglichkeit zum externen Öffnen wurde entfernt.
+Der Protokollhandler liefert ausschließlich Dateien innerhalb des gebauten Renderer-Ressourcenverzeichnisses aus.
+Neben der syntaktischen Pfadprüfung wird der tatsächlich aufgelöste Dateipfad geprüft, damit auch Verknüpfungen keinen Zugriff außerhalb dieses Verzeichnisses eröffnen.
 
-Beide IPC-Eingänge behielten ihre gemeinsame IPC-Absenderprüfung.
-Diese wurde in `sender-policy.ts` ausgelagert und um die ausdrückliche Ablehnung eines fehlenden `senderFrame` ergänzt.
-Dadurch lässt sich die tatsächlich verwendete Policy unabhängig vom API-Dispatcher prüfen.
+Die Benutzeroberfläche wird in der installierten Anwendung unter `app://bundle/index.html` geladen.
+Ansichten wie Stundenplan und Studiengruppen werden innerhalb dieser Anwendungsseite dargestellt.
+Beim Wechsel der Ansicht ändert sich lediglich das Adressfragment hinter dem Zeichen `#`.
+Die Anwendung prüft bei Navigation, Berechtigungsanfragen und IPC-Aufrufen, ob die vorgesehene Anwendungsadresse verwendet wird.
+Adressen einzelner Bilder oder anderer Anwendungsressourcen werden dabei nicht als zulässige Anwendungsseite anerkannt.
+Die bisherige Möglichkeit zum Öffnen externer Adressen wurde entfernt.
+
+IPC-Aufrufe werden nur angenommen, wenn sie aus dem vorgesehenen Hauptfenster und dessen Hauptseite stammen.
+Aufrufe aus anderen Fenstern oder eingebetteten Unterseiten werden abgewiesen.
+Diese IPC-Absenderprüfung wird an beiden IPC-Eingängen verwendet, an denen die API- und Kollaborationsaufrufe im Main-Prozess entgegengenommen werden.
+Sie wurde in `sender-policy.ts` ausgelagert und um die ausdrückliche Ablehnung von Anfragen ohne `senderFrame` ergänzt.
+Dadurch lässt sich die IPC-Absenderprüfung unabhängig vom API-Dispatcher prüfen.
 
 Für externe Anbindungen wurde ein gemeinsamer HTTPS-Prüfer eingeführt.
 Er weist ungeeignete Protokolle und eingebettete Zugangsdaten zurück, ohne den Konfigurationswert in Fehlermeldungen auszugeben.
 Der Datenabruf im Funktionsbereich Studiengänge und die Supabase-Anbindung verwenden zusätzlich `redirect: 'error'`.
-Der Prüfer erhält die Schreibweise einer gültigen Adresse: Eine zwischenzeitliche Normalisierung ergänzte am PowerSync-Endpunkt einen Slash und verhinderte die Verbindung.
 Die Korrektur und ein Regressionstest sichern dieses Detail ab.
 
 Electron wurde von 39.8.10 auf 44.5.1 aktualisiert.
@@ -959,7 +961,7 @@ Dabei wurde der korrigierte Paketstand verwendet.
         [Je eine ungültige Eingabe über die API-Preload-Schnittstelle und die Kollaborations-Preload-Schnittstelle senden.],
         [Fehlerantworten `VALIDATION_ERROR` beziehungsweise `INVALID`; die vorgelagerte Eingabevalidierung wird ergänzend im Code nachvollzogen.],
         [P2 – Textdarstellung],
-        [Einen HTML-artigen Aufgabentitel mit SVG-Element und harmlosem Ausführungsmarker speichern; die Darstellung unmittelbar und nach erneutem Öffnen untersuchen.],
+        [Einen HTML-artigen #emph[Aufgaben]titel mit SVG-Element und harmlosem Ausführungsmarker speichern; die Darstellung unmittelbar und nach erneutem Öffnen untersuchen.],
         [Der Titel erscheint als Textknoten; aus ihm entsteht kein SVG-Element, und der Ausführungsmarker bleibt ungesetzt.],
         [P3 – CSP],
         [Eine von der CSP nicht zugelassene fremde Skriptquelle laden.],

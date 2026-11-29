@@ -6,7 +6,6 @@
 
 Die Arbeit orientiert sich an DSR. Dabei wird eine Lösung für ein praktisches Problem entwickelt und anhand festgelegter Anforderungen bewertet.
 Im Mittelpunkt stehen die Entwicklung eines Migrationspfads und dessen Anwendung auf den KI-generierten Webprototyp Studienplaner.
-Die Forschungsaktivitäten nach Peffers et al. wurden bereits bei der Gliederung der Arbeit eingeplant.
 Das Prozessmodell nach Peffers et al. unterscheidet Problemidentifikation und Motivation, Definition der Lösungsziele, Entwurf und Entwicklung, Demonstration, Evaluation sowie Kommunikation @Peffers2007.
 
 Diese Forschungsaktivitäten strukturieren die wissenschaftliche Darstellung des durchgeführten Vorgehens.
@@ -17,7 +16,6 @@ Die nachfolgend beschriebenen Entwicklungsphasen fassen den tatsächlichen Migra
 Das zentrale wissenschaftliche Ergebnis ist der Migrationspfad. Er wird aus den für die Migration notwendigen Veränderungen abgeleitet und beschreibt ein fallbezogenes Vorgehen.
 Die Electron-Anwendung dient als technischer Demonstrator, an dem die Umsetzung des Migrationspfads gezeigt und geprüft wird.
 Der Migrationspfad dokumentiert die Voraussetzungen, Entscheidungen, Migrationsschritte und Kontrollpunkte der Migration.
-Aussagen über seine Übertragbarkeit werden auf den untersuchten Fall begrenzt.
 
 == Untersuchungsgegenstand und Analyseverfahren
 

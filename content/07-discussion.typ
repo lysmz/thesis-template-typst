@@ -40,7 +40,7 @@ So konnten Noten, Kalender und Stundenplan ihre bisherige lokale Kerndatenbank w
 Die zusätzliche lokale Kollaborationsdatenbank begrenzte den Umfang der Umstellung, brachte aber zusätzlichen Pflegeaufwand mit sich.
 Eine ähnliche Abwägung entstand bei den Schnittstellen.
 Der IPC-Codegenerator hält Typen, Eingabevalidierungen und Aufrufe auf demselben Stand, muss dafür aber selbst gepflegt werden.
-Für die synchronisierten Studiengruppen kam neben dem OpenAPI-Vertrag ein manuell typisierter Kollaborationsvertrag hinzu.
+Für die synchronisierten Studiengruppen kam neben dem OpenAPI-Vertrag ein manuell typisierter Schnittstellenvertrag für das Kollaborationsfeature hinzu.
 
 == Wissenschaftlicher und praktischer Beitrag des Migrationspfads <sec:discussion-contribution>
 
@@ -67,7 +67,7 @@ Ob Turso für den Abgleich persönlicher Daten zwischen den Geräten einer Perso
 
 == Ausblick <sec:future-work>
 
-Eine andere Person könnte den Migrationspfad auf einen Lovable-Prototyp mit Frontend und Backend-Diensten anwenden.
+Eine andere Person könnte den Migrationspfad auf einen Lovable-Prototyp mit Frontend und BaaS-Diensten anwenden.
 Dabei ließe sich festhalten, welche Schritte übertragbar sind, welche angepasst werden müssen und wo Angaben oder Kontrollpunkte fehlen.
 Ergänzend könnten einzelne Migrationsschritte automatisiert werden.
 Ein Vergleich ausgewählter Funktionsbereiche vor und nach der Migration würde zeigen, ob die Automatisierung Aufwand spart und das vorgesehene Verhalten erhält.
