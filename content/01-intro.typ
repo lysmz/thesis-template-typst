@@ -4,41 +4,54 @@
 
 == Motivation und Relevanz
 
-KI-gestützte Entwicklungsplattformen wie Replit und Lovable bieten an, Anwendungen anhand natürlichsprachlicher Anforderungen zu erstellen und zu bearbeiten @ReplitAgentOverview2026 @LovableIntroduction2026.
-Damit können auch Laien ohne Programmiererfahrung einen lauffähigen Prototyp erzeugen @ReplitAgentOverview2026 @ReplitAppPrototype2026.
-Wenn sie nur die sichtbaren Funktionen beurteilen, bleiben Eigenschaften der Implementierung wie Zugriffsschutz, Fehlerbehandlung und Wartbarkeit ungeprüft @MotaGama2026.
+KI-gestützte Entwicklungsplattformen wie Replit und Lovable ermöglichen es, Anwendungen durch natürlichsprachliche Anweisungen zu erstellen.
+So können auch Personen ohne Programmierkenntnisse einen lauffähigen Prototyp entwickeln @ReplitAgentOverview2026 @LovableFAQ2026.
 
-Die Relevanz dieser Entwicklung reicht über die Erstellung kleiner Hobby-Werkzeuge hinaus: KI-gestützte Entwicklungsplattformen richten sich auch an Unternehmen und werben mit Anwendungen für den produktiven Einsatz, wie etwa die Unternehmensbeispiele auf der Website von Lovable zeigen @Lovable2026.
-Damit gewinnen Anforderungen an Sicherheit, Zuverlässigkeit und Wartbarkeit an Bedeutung.
-Werden solche Anwendungen zudem als lokale Desktop-Anwendungen mit direktem Zugriff auf Dateisystem und Systemressourcen betrieben, müssen zusätzliche Sicherheitsanforderungen berücksichtigt werden.
-Eine Anwendung, die oberflächlich funktioniert, aber unbemerkt unsicher oder architektonisch mangelhaft ist, kann in einer solchen Desktop-Zielumgebung Schäden verursachen, die über die Zugriffsmöglichkeiten einer im Browser isolierten Anwendung hinausgehen @ElectronSecurity2026.
-Genau an dieser Stelle setzt die vorliegende Arbeit an.
+Ein funktionierender Prototyp sagt jedoch wenig darüber aus, ob der Code sicher, zuverlässig und wartbar ist.
+Fawzy et al. berichten, dass beim Vibe Coding Prüfungen häufig ausgelassen oder der KI überlassen werden.
+Die ausgewerteten Praxisberichte beschreiben außerdem Schwierigkeiten mit der Zuverlässigkeit und Wartbarkeit des erzeugten Codes @Fawzy2026.
+
+Diese Fragen sind auch für den produktiven Einsatz relevant.
+Die Plattformen richten sich an Unternehmen und werben damit, Anwendungen für den Arbeitsalltag zu erstellen @Lovable2026.
 
 == Problemstellung
 
-Besonders kritisch wird diese Diskrepanz, sobald eine solche Webanwendung in eine Desktop-Zielumgebung migriert werden soll.
-Die Desktop-Zielumgebung einschließlich Betriebssystem, Dateisystem und Zugriffsrechten stellt andere Anforderungen als die Sandbox der KI-gestützten Entwicklungsplattform; die von der Plattform getroffenen Architekturentscheidungen lassen sich deshalb nicht unverändert übernehmen.
-Technisch wäre es mit vergleichsweise geringem Aufwand möglich, eine Webanwendung nur oberflächlich zu verpacken, etwa indem im Main-Prozess einer Electron-Anwendung eine lokale Web-API betrieben und das Frontend unverändert im Renderer ausgeliefert wird @ElectronProcessModel2026 @NodeJsHttp2026.
-Ein solcher Ansatz ermöglicht zwar die Ausführung auf dem Desktop, berücksichtigt für sich genommen jedoch nicht die zusätzlichen Sicherheitsanforderungen, die durch den Zugriff auf lokale Dateien und Systemressourcen entstehen.
-Ohne eine gezielte Anpassung der Vertrauensgrenzen und Zugriffsmöglichkeiten können Schwachstellen der ursprünglichen Webanwendung dadurch Auswirkungen auf das lokale System erhalten @Paloscia2025.
-Ziel der Arbeit ist deshalb nicht die bloße Ausführbarkeit auf dem Desktop, sondern eine sichere, architektonisch saubere Migration.
-Für genau diese Klasse von Anwendungen fehlt bislang ein systematisches Vorgehen, um eine von Laien in Auftrag gegebene, KI-generierte Webanwendung sicher in eine lokale Desktop-Anwendung zu migrieren.
+Soll ein solcher Prototyp als Desktop-Anwendung genutzt werden, können lokale und netzwerkunabhängige Funktionen erforderlich sein.
+Gleichzeitig sollen Online-Funktionen wie die Zusammenarbeit mit anderen Nutzern erhalten bleiben.
+Das Local-First-Paradigma verbindet diese Anforderungen: Daten werden lokal gespeichert und können ohne Internetverbindung genutzt sowie bei bestehender Verbindung synchronisiert werden @Kleppmann2019.
+
+Die Erstellung von Desktop-Anwendungen wird auf diesen Plattformen nicht angeboten.
+Möchte man eine Local-First-Desktop-Anwendung entwickeln, muss der erzeugte Quellcode exportiert und außerhalb der Plattform weiterentwickelt werden @ReplitWebApps2026 @LovableFAQ2026.
+
+Dafür reicht der Export allein nicht aus.
+Die Anwendung muss an die lokale Ausführung und Datenhaltung angepasst werden.
+Dafür sind technische Kenntnisse nötig, die bei Personen ohne Programmierkenntnisse nicht vorausgesetzt werden können.
+Auch eine Fallstudie zur KI-gestützten Anwendungsentwicklung zeigt, dass die Fehlerbehebung grundlegendes Programmierverständnis erforderte @FortesFerreira2025.
+
+Weitere KI-Unterstützung löst dieses Problem nur teilweise.
+Kozak et al. zeigen, dass Coding-Agenten bei Einrichtungs- und Konfigurationsaufgaben Schutzmechanismen deaktivieren können, um Hindernisse zu umgehen.
+Dazu gehört beispielsweise das Abschalten der Datenbankauthentifizierung @Kozak2025.
+
+Auf dem Desktop können solche Fehler größere Folgen haben, weil die Anwendung auf lokale Dateien und Systemfunktionen zugreifen kann.
+Deshalb müssen bei der Migration auch Zugriffsrechte und Sicherheitsmechanismen angepasst und geprüft werden.
+Eine auf dem Desktop funktionierende Anwendung ist allein noch kein ausreichendes Ergebnis @ElectronSecurity2026 @Paloscia2025.
+
+Daraus ergibt sich der Bedarf an einem nachvollziehbaren Migrationsleitfaden.
+Er soll die notwendigen Anpassungen beschreiben und zeigen, wie ihre Umsetzung überprüft werden kann.
 
 == Fallstudie und Zielsetzung
 
-Um diese Lücke zu schließen, entwickelt die vorliegende Arbeit einen methodischen framework-agnostischen Migrationspfad für die Migration KI-generierter Webanwendungen in sichere Local-First-Desktop-Anwendungen.
-Die Fallstudie ist der Studienplaner, eine Studienverwaltungsanwendung. 
-Der Webprototyp des Studienplaners wurde auf Replit erzeugt und wird in eine Electron-Anwendung migriert.
-Entscheidend ist dabei, wie dieser Prototyp entstanden ist: Er wurde bewusst so in Auftrag gegeben, wie es ein Laie tun würde.
-Die beiden ursprünglichen Prompts beschreiben in überwiegend alltagssprachlicher Form gewünschte Funktionen und Nutzungsszenarien, etwa einen persönlichen Stundenplan und die Zusammenarbeit in Studiengruppen.
-Sie enthalten auch Anforderungen an Anmeldung und Zugriffsschutz, machen jedoch keine Vorgaben zur Wahl eines UI-Frameworks oder einer konkreten Backend- oder Datenbanktechnologie (siehe @app:creation-prompts).
-Der Studienplaner ist damit keine von einem erfahrenen Entwickler gestaltete Anwendung, sondern eine authentisch laienhaft erzeugte, und repräsentiert so genau die Klasse von Artefakten, auf die der Migrationspfad abzielt.
+Die Arbeit entwickelt einen frameworkagnostischen Leitfaden für die Migration KI-generierter Webanwendungen zu sicheren Local-First-Desktop-Anwendungen.
+Er wird anhand der Migration eines mit Replit erstellten Studienplaners entwickelt und demonstriert.
+Die Empfehlungen sollen auch auf Anwendungen mit anderen Frameworks übertragbar sein.
 
-Die Wahl des Local-First-Paradigmas als Zielarchitektur ist dabei nicht beliebig.
-Damit soll veranschaulicht werden, dass die Migration in eine Desktop-Zielumgebung nicht auf den Umbau zu einer ausschließlich offline nutzbaren Anwendung beschränkt ist.
-Local-First bündelt mehrere für die Migration KI-generierter Software zentrale Eigenschaften: autonome Offline-Verfügbarkeit, Datensouveränität und eine vom Netzwerk entkoppelte, dauerhaft verfügbare Nutzung @Kleppmann2019.
-Die Arbeit untersucht jedoch nicht sämtliche Aspekte dieses Paradigmas, sondern setzt einen besonderen Schwerpunkt auf die Synchronisation lokal gespeicherter Daten.
-Online-Funktionen können erhalten bleiben und mit lokaler Datenhaltung sowie einer auch ohne Netzwerk verfügbaren Kernfunktionalität verbunden werden.
+Der Studienplaner wurde mit alltagssprachlichen Prompts erstellt, wie sie eine Person ohne Programmierkenntnisse formulieren könnte.
+Diese beschreiben gewünschte Funktionen wie einen persönlichen Stundenplan und Studiengruppen.
+Sie enthalten auch Anforderungen an Anmeldung und Zugriffsschutz, geben aber keine konkreten Frameworks oder Datenbanktechnologien vor.
+
+Der Webprototyp wird in eine Desktop-Laufzeit migriert.
+Untersucht werden die lokale Datenhaltung, die Offline-Verfügbarkeit ausgewählter Funktionen und insbesondere die Synchronisation mit Online-Diensten.
+Dabei wird geprüft, wie diese Anforderungen mit einer abgesicherten Desktop-Architektur verbunden werden können.
 
 == Aufbau der Arbeit
 

@@ -8,7 +8,7 @@ KI-gestützte Entwicklungsplattformen (beispielsweise Replit oder Lovable) ermö
 Das resultierende Softwareartefakt umfasst typischerweise den ausführbaren Programmcode, zugehörige Konfigurationen sowie notwendige Abhängigkeiten.
 
 Architektonisch basieren entsprechende Plattformen meist auf einem orchestrierenden KI-Agenten, welcher eingehende Nutzerprompts an spezialisierte Subagenten delegiert.
-Diese Subagenten interagieren mit Repositories, nutzen domänenspezifische Logiken und sind an geschlossene virtuelle Laufzeit- sowie Debugging-Umgebungen angebunden.
+Diese Subagenten interagieren mit Repositories, nutzen domänenspezifische Logiken und sind an geschlossene virtuelle Laufzeit- sowie Debugging-Umgebungen angebunden @LovableAgents2026 @LangChainReplit2026.
 
 Für den weiteren Verlauf dieser Arbeit ist dabei wesentlich, dass die Plattformen im Kern auf Large Language Models (LLMs) aufbauen.
 Zwar verfügen sie über integrierte Werkzeuge zur automatisierten Fehlerkorrektur und zur grundlegenden Sicherheitsanalyse, diese Validierungen beziehen sich jedoch primär auf die Laufzeitumgebung der jeweiligen Plattform.
@@ -17,15 +17,21 @@ Spezifische Anforderungen oder Folgeprobleme, die sich bei einer Migration der A
 Vor diesem Hintergrund müssen die sichtbare Funktionalität und die inhärente Softwarequalität getrennt voneinander bewertet werden: Ein fehlerfreier Durchlauf auf der Benutzeroberfläche belegt lediglich das Funktionieren einer konkreten Interaktion.
 Ob darüber hinaus Sicherheitsvorgaben (wie das Prinzip der geringsten Rechte bei Datenzugriffen) eingehalten, Ausnahmefälle robust behandelt und architektonische Standards für eine nachhaltige Wartbarkeit erfüllt werden, bedarf einer gesonderten technischen Prüfung.
 
-== API-Verträge, Typisierung und Codegenerierung <sec:theory-contracts>
+== Local-First-Architekturen und Datensynchronisation <sec:theory-local-first>
 
-Ein API-Vertrag definiert formal die angebotenen Operationen einer Schnittstelle sowie die erwarteten Datenstrukturen für Anfragen und Antworten.
-Einen etablierten Standard stellt hierbei die OpenAPI-Spezifikation dar, welche HTTP-basierte Programmierschnittstellen sprachunabhängig – typischerweise im YAML- oder JSON-Format – abbildet.
-Ein entsprechendes Dokument beschreibt unter anderem Endpunkte, HTTP-Methoden, Parameter, Statuscodes sowie wiederverwendbare Datenschemata.
-Über die reine Dokumentation hinaus dient der API-Vertrag als Grundlage für die automatisierte Generierung typsicheren Programmcodes und fungiert somit als einheitliche Integrationsbasis zwischen verteilten Komponenten @OpenApi310.
+Das Architekturparadigma _Local-First_ beschreibt datenintensive Anwendungen, bei denen ein primärer lokaler Datenbestand auf dem Endgerät des Nutzers die lokale Verarbeitung ermöglicht.
+Im Gegensatz zu traditionellen _Cloud-First_-Architekturen, bei denen der Client als darstellende Schicht fungiert und Zustandsänderungen synchron über das Netzwerk autorisiert werden müssen, operieren Lese- und Schreibzugriffe bei Local-First primär auf einer lokalen Datenbankinstanz.
+Externe Cloud-Dienste dienen hierbei als sekundäre Infrastrukturschicht für Hintergrundsynchronisation, Persistenzsicherung und kollaborative Datenabgleiche @Kleppmann2019.
 
-Werkzeuge zur automatisierten Codegenerierung wie Orval übersetzen OpenAPI-Spezifikationen in typsicheren Programmcode für Frontend- und Backend-Architekturen @OrvalOverview2026 @OrvalHono2026.
-Neben der Reduktion von repetitivem Integrationscode (_Boilerplate Code_) minimiert dieses Vorgehen bei konsistenter Anwendung typische Schnittstellendivergenzen (_Schema Mismatches_), indem Änderungen an der Schnittstellendefinition direkt über das Typsystem in den konsumierenden Anwendungen abgebildet und validiert werden @OrvalOverview2026 @TypeScriptBasics2026.
+Grundlegend formalisiert wurde das Konzept von Kleppmann et al. @Kleppmann2019.
+Die Autoren beschreiben Local-First als architektonisches Zielbild, das kollaboratives Arbeiten mit lokaler Nutzbarkeit, geringen Latenzen und vollständiger Datenkontrolle vereint.
+Zu den zentralen Eigenschaften zählen:
+- *Autonome Offline-Verfügbarkeit (_Offline-by-Default_):* Die Kernfunktionalität der Software ist unabhängig vom Vorhandensein einer aktiven Netzwerkverbindung stets gegeben @Kleppmann2019.
+- *Gleichzeitige Zusammenarbeit (_Multi-User Collaboration_):* Mehrere Clients können parallel Modifikationen an denselben Datenbeständen vornehmen, wobei auftretende Konflikte deterministisch aufgelöst werden @Kleppmann2019.
+
+Bei externen Datenflüssen ist zwischen einer einseitigen Datenübernahme und einer kollaborativen Synchronisation zu unterscheiden: Bei einer einseitigen Datenübernahme werden Referenzdaten bezogen, validiert und lokal gespeichert.
+Eine kollaborative Synchronisation erfordert hingegen das kontinuierliche Erfassen lokaler Mutationen, deren asynchrone Übertragung an den Server sowie die Integration entfernter Transaktionen.
+Lokaler Schreibabschluss (_Local Commit_) und die Bestätigung der Übernahme durch das Backend finden dabei zeitlich entkoppelt statt @Kleppmann2019 @PowerSyncWritingChanges2026.
 
 == Electron-Laufzeit <sec:theory-electron>
 
@@ -92,6 +98,16 @@ Weitere Fuses betreffen das Laden des Anwendungscodes und dessen Integrität.
 `OnlyLoadAppFromAsar` beschränkt die Suche nach dem Anwendungscode auf `app.asar`.
 In Verbindung mit `EnableEmbeddedAsarIntegrityValidation` kann das Archiv beim Laden anhand der im Paket hinterlegten Integritätsinformationen geprüft werden @ElectronFuses2026 @ElectronAsarIntegrity2026.
 
+== API-Verträge, Typisierung und Codegenerierung <sec:theory-contracts>
+
+Ein API-Vertrag definiert formal die angebotenen Operationen einer Schnittstelle sowie die erwarteten Datenstrukturen für Anfragen und Antworten.
+Einen etablierten Standard stellt hierbei die OpenAPI-Spezifikation dar, welche HTTP-basierte Programmierschnittstellen sprachunabhängig – typischerweise im YAML- oder JSON-Format – abbildet.
+Ein entsprechendes Dokument beschreibt unter anderem Endpunkte, HTTP-Methoden, Parameter, Statuscodes sowie wiederverwendbare Datenschemata.
+Über die reine Dokumentation hinaus dient der API-Vertrag als Grundlage für die automatisierte Generierung typsicheren Programmcodes und fungiert somit als einheitliche Integrationsbasis zwischen verteilten Komponenten @OpenApi310.
+
+Werkzeuge zur automatisierten Codegenerierung wie Orval übersetzen OpenAPI-Spezifikationen in typsicheren Programmcode für Frontend- und Backend-Architekturen @OrvalOverview2026 @OrvalHono2026.
+Neben der Reduktion von repetitivem Integrationscode (_Boilerplate Code_) minimiert dieses Vorgehen bei konsistenter Anwendung typische Schnittstellendivergenzen (_Schema Mismatches_), indem Änderungen an der Schnittstellendefinition direkt über das Typsystem in den konsumierenden Anwendungen abgebildet und validiert werden @OrvalOverview2026 @TypeScriptBasics2026.
+
 == Drizzle ORM als Datenzugriffsschicht <sec:theory-persistence>
 
 Drizzle ORM ist ein leichtgewichtiges, typsicheres Object-Relational-Mapping-Werkzeug (ORM) für das TypeScript-Ökosystem @DrizzleOverview2026.
@@ -113,21 +129,13 @@ Für den Kontext dieser Arbeit sind insbesondere zwei Datenbankparadigmen releva
 
 Durch diesen modularen Aufbau eignet sich Drizzle ORM für hybride Anwendungsszenarien, in denen statische Typsicherheit beim Zugriff auf unterschiedliche Datenbanksysteme gefordert ist.
 
-== Local-First-Architekturen und Datensynchronisation <sec:theory-local-first>
+== Backend-Infrastruktur mit Supabase
 
-Das Architekturparadigma _Local-First_ beschreibt datenintensive Anwendungen, bei denen ein primärer lokaler Datenbestand auf dem Endgerät des Nutzers die lokale Verarbeitung ermöglicht.
-Im Gegensatz zu traditionellen _Cloud-First_-Architekturen, bei denen der Client als darstellende Schicht fungiert und Zustandsänderungen synchron über das Netzwerk autorisiert werden müssen, operieren Lese- und Schreibzugriffe bei Local-First primär auf einer lokalen Datenbankinstanz.
-Externe Cloud-Dienste dienen hierbei als sekundäre Infrastrukturschicht für Hintergrundsynchronisation, Persistenzsicherung und kollaborative Datenabgleiche @Kleppmann2019.
-
-Grundlegend formalisiert wurde das Konzept von Kleppmann et al. @Kleppmann2019.
-Die Autoren beschreiben Local-First als architektonisches Zielbild, das kollaboratives Arbeiten mit lokaler Nutzbarkeit, geringen Latenzen und vollständiger Datenkontrolle vereint.
-Zu den zentralen Eigenschaften zählen:
-- *Autonome Offline-Verfügbarkeit (_Offline-by-Default_):* Die Kernfunktionalität der Software ist unabhängig vom Vorhandensein einer aktiven Netzwerkverbindung stets gegeben @Kleppmann2019.
-- *Gleichzeitige Zusammenarbeit (_Multi-User Collaboration_):* Mehrere Clients können parallel Modifikationen an denselben Datenbeständen vornehmen, wobei auftretende Konflikte deterministisch aufgelöst werden @Kleppmann2019.
-
-Bei externen Datenflüssen ist zwischen einer einseitigen Datenübernahme und einer kollaborativen Synchronisation zu unterscheiden: Bei einer einseitigen Datenübernahme werden Referenzdaten bezogen, validiert und lokal gespeichert.
-Eine kollaborative Synchronisation erfordert hingegen das kontinuierliche Erfassen lokaler Mutationen, deren asynchrone Übertragung an den Server sowie die Integration entfernter Transaktionen.
-Lokaler Schreibabschluss (_Local Commit_) und die Bestätigung der Übernahme durch das Backend finden dabei zeitlich entkoppelt statt @Kleppmann2019 @PowerSyncWritingChanges2026.
+Supabase ist eine quelloffene _Backend-as-a-Service_-Plattform (BaaS) @SupabaseArchitecture2026.
+Ihre PostgreSQL-Datenbank dient als zentrale Backend-Datenbank und Replikationsquelle.
+Den Kern bildet eine vollwertige PostgreSQL-Instanz @SupabaseDatabase2026.
+Durch die native Unterstützung des PostgreSQL-WAL und des `pgoutput`-Plugins ermöglicht Supabase die direkte Anbindung von Synchronisationsdiensten wie PowerSync @PostgreSQLLogicalReplication2026 @PowerSyncSupabase2026.
+Gleichzeitig stellt die Plattform automatisierte Schnittstellen (_REST-APIs_) und Authentifizierungsmechanismen (_Supabase Auth_) bereit, womit sie als standardisiertes Backend für die persistente Datenhaltung und Mandantentrennung dient @SupabaseRestApi2026 @SupabaseAuth2026 @SupabaseRowLevelSecurity2026.
 
 === Replikation über PowerSync
 
@@ -140,10 +148,3 @@ PowerSync stellt eine solche Middleware dar, welche eine lokale SQLite-Datenbank
   caption: [Zusammenspiel von lokaler Datenhaltung, Backend und PowerSync-Dienst. Eigene Darstellung nach @PowerSyncWritingChanges2026 und @PowerSyncSupabase2026.],
 ) <fig:powersync-replication-flow>
 
-=== Backend-Infrastruktur mit Supabase
-
-Supabase ist eine quelloffene _Backend-as-a-Service_-Plattform (BaaS) @SupabaseArchitecture2026.
-Ihre PostgreSQL-Datenbank dient als zentrale Backend-Datenbank und Replikationsquelle.
-Den Kern bildet eine vollwertige PostgreSQL-Instanz @SupabaseDatabase2026.
-Durch die native Unterstützung des PostgreSQL-WAL und des `pgoutput`-Plugins ermöglicht Supabase die direkte Anbindung von Synchronisationsdiensten wie PowerSync @PostgreSQLLogicalReplication2026 @PowerSyncSupabase2026.
-Gleichzeitig stellt die Plattform automatisierte Schnittstellen (_REST-APIs_) und Authentifizierungsmechanismen (_Supabase Auth_) bereit, womit sie als standardisiertes Backend für die persistente Datenhaltung und Mandantentrennung dient @SupabaseRestApi2026 @SupabaseAuth2026 @SupabaseRowLevelSecurity2026.

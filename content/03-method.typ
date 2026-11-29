@@ -15,6 +15,7 @@ Die nachfolgend beschriebenen Entwicklungsphasen fassen den tatsächlichen Migra
 
 Das zentrale wissenschaftliche Ergebnis ist der Migrationspfad. Er wird aus den für die Migration notwendigen Veränderungen abgeleitet und beschreibt ein fallbezogenes Vorgehen.
 Die Electron-Anwendung dient als technischer Demonstrator, an dem die Umsetzung des Migrationspfads gezeigt und geprüft wird.
+Der Quellcode der fertigen Desktop-Anwendung ist im öffentlichen #link("https://github.com/lysmz/studyplan")[GitHub-Repository] verfügbar.
 Der Migrationspfad dokumentiert die Voraussetzungen, Entscheidungen, Migrationsschritte und Kontrollpunkte der Migration.
 
 == Untersuchungsgegenstand und Analyseverfahren
