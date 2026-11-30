@@ -150,7 +150,7 @@ Sie werden während des Migrationsschritts lokal eingefügt und stehen damit ber
 === Übernahme des OpenAPI-Vertrags und Anpassung der Codegenerierung <sec:api-contract-migration>
 
 Die Schnittstellenmigration ging vom bestehenden OpenAPI-Vertrag unter `lib/api-spec/openapi.yaml` aus, der nach `api/openapi.yaml` in das Desktop-Projekt übernommen wurde.
-Dessen Operationskennungen (`operationId`), Parameter und Datenschemata dienten bereits im Webprototyp als zentrale Spezifikation für Validierung und Client-Generierung.
+Dessen Operationskennungen (`operationId`), Parameter und Datenschemata dienten bereits im Webprototyp als zentrale Spezifikation für Validierung und Client-Generierung (siehe @fig:original-web-architecture).
 
 Die Entscheidung, an diesem zentralen Vertrag festzuhalten, resultiert wesentlich aus den Erfahrungen des ersten Migrationsversuchs (@sec:migration-preliminary).
 Die dort beobachteten, schwer nachvollziehbaren Moduländerungen begründeten das Ziel, notwendige Schnittstellenanpassungen strikt von funktionellen Verhaltensänderungen zu trennen.
@@ -340,17 +340,6 @@ Die Deklaration in `src/preload/index.d.ts` ergänzt das globale `Window`-Interf
 Unbekannte Operationskennungen und ungültige Eingaben werden abgewiesen.
 Für eine im Vertrag definierte Operation ohne registrierten Handler liefert der API-Dispatcher `NOT_IMPLEMENTED`.
 Geschäftslogik, Sitzungsprüfungen und Datenbankzugriffe verbleiben in den Handlern und Services des Main-Prozesses.
-
-=== Grenzen und kritische Würdigung des IPC-Codegenerators
-
-Der IPC-Codegenerator verwendet OpenAPI als Vertragsformat für IPC, obwohl die Spezifikation HTTP-Schnittstellen beschreibt @OpenApi310.
-HTTP-Methoden und URI-Pfade dienen dabei als Metadaten; Fehler werden über `ApiResult` statt über HTTP-Antworten übertragen.
-
-Der IPC-Codegenerator deckt bewusst nur den im Demonstrator tatsächlich benötigten Funktionsumfang der Spezifikation ab.
-Komplexere OpenAPI-Konstrukte, wie rekursive Schemadefinitionen oder tief verschachtelte `oneOf`-Vereinigungen, werden vom Parser nicht aufgelöst, sondern zur Generierungszeit als Fehler abgewiesen.
-
-Die gemeinsame Ableitung von Typen, Validierung und Client vermeidet deren manuelle Synchronisation.
-Dafür wurde eine eigene Toolchain für den IPC-Codegenerator entwickelt, die bei Änderungen der unterstützten Spezifikation oder der Zielbibliotheken mitgepflegt werden muss.
 
 === Übernahme der React-Oberfläche in den Renderer <sec:frontend-migration>
 Die React-Oberfläche aus `artifacts/studienplaner/` wurde zu `src/renderer/src/` migriert.

@@ -20,7 +20,7 @@ Der Migrationspfad dokumentiert die Voraussetzungen, Entscheidungen, Migrationss
 
 == Untersuchungsgegenstand und Analyseverfahren
 
-Ausgangspunkt war der auf Replit erzeugte Studienplaner.
+Ausgangspunkt war der Studienplaner, dessen Webprototyp mit dem Free Mode von Replit erstellt wurde.
 Wie in @ch:intro erläutert, erfolgte dessen Erstellung anhand funktionaler Beschreibungen ohne verbindliche Vorgaben zur technischen Architektur.
 Untersucht wurde damit ein KI-generierter Webprototyp, dessen Komponenten für die Electron-Laufzeit neu eingeordnet werden mussten.
 

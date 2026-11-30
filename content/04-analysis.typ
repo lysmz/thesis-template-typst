@@ -106,7 +106,7 @@ Der exemplarische Route-Handler verbindet HTTP-Verarbeitung, fachliche Auswahl u
 
 === Lokale Funktionen und exemplarische Online-Anbindungen
 
-Für die Untersuchung werden Funktionen mit vergleichbaren Verarbeitungspfaden gemeinsam betrachtet.
+Für die Untersuchung werden Funktionen mit vergleichbaren Verarbeitungspfaden gemeinsam betrachtet, um Wiederholungen in der Beschreibung der Migration zu vermeiden.
 Die Funktionsbereiche Noten, Kalender und Stundenplan beruhen im Kern auf dem Anlegen, Lesen, Ändern und Löschen persistenter Anwendungsdaten und werden deshalb als CRUD-Verarbeitung zusammengefasst.
 Für diese Funktionen wird bei der Migration eine lokale Verarbeitung vorgesehen.
 CSV- und iCal-Importe bilden eine weitere Gruppe, da sie jeweils das Einlesen, Parsen, Validieren und Speichern externer Dateien erfordern.
@@ -116,11 +116,9 @@ Der Funktionsbereich Studiengänge dient als Beispiel für die einseitige Daten�
 Im Funktionsbereich Studiengruppen wird anhand gemeinsamer Gruppenaufgaben die kollaborative Synchronisation betrachtet, bei der lokale Änderungen übertragen und entfernte Änderungen übernommen werden.
 Gruppenerstellung und direkte Kontoeinladungen werden dabei als Operationen der netzwerkabhängigen Gruppenverwaltung eingeordnet.
 
-Die Migration wird anhand dieser wiederkehrenden Verarbeitungsmuster beschrieben, sodass gleichartige Abläufe nicht für jeden Funktionsbereich erneut erläutert werden müssen.
-
 == Zielarchitektur und Sicherheitsbegriff <sec:target-architecture>
 
-Die in @ch:intro beschriebene Problemstellung liegt darin, dass die sichtbare Funktionsfähigkeit einer KI-generierten Webanwendung ihre Eignung für eine lokale Desktop-Laufzeit nicht gewährleistet.
+Die in @ch:intro beschriebene Problemstellung betrifft die Weiterentwicklung eines KI-generierten Webprototyps zu einer Local-First-Desktop-Anwendung außerhalb der ursprünglichen Plattform. Dafür müssen lokale Datenhaltung, Offline-Nutzung und ergänzende Online-Funktionen ermöglicht sowie die Zugriffsrechte und Sicherheitsmechanismen an die Desktop-Laufzeit angepasst werden.
 Insbesondere können bestehende Schwachstellen durch den erweiterten Zugriff auf Dateien und Systemressourcen zusätzliche Auswirkungen erhalten.
 Die Zielarchitektur muss deshalb die Vertrauensgrenzen und Zugriffsmöglichkeiten an die Electron-Laufzeit anpassen und zugleich einen sinnvoll nutzbaren Kernumfang des Webprototyps erhalten.
 Vorhandene Oberflächenbestandteile und fachliche Regeln sollen soweit möglich weiterverwendet werden.

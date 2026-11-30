@@ -12,7 +12,7 @@ Bei der Prüfung sicherer externer Verbindungen blieb die interne Behandlung von
 
 == Übertragbarkeit des erprobten Migrationspfads
 
-Das Ziel eines frameworkunabhängigen Migrationspfads wurde teilweise erreicht.
+Das Ziel eines frameworkagnostischen Migrationspfads wurde teilweise erreicht.
 Teile des TypeScript-Backends konnten übernommen werden, weil sowohl der Webprototyp als auch Electron eine Node.js-Laufzeit bereitstellen.
 Bei einem Lovable-Prototyp, dessen Backend überwiegend aus Supabase-Diensten besteht und für den kein vergleichbarer eigener Backend-Code vorliegt, müssten Teile der Verarbeitung für den Offline-Betrieb gegebenenfalls neu entwickelt werden.
 Für andere Projekte lässt sich daraus der erste Schritt des Migrationspfads ableiten.
@@ -39,8 +39,15 @@ Die Synchronisation wurde zunächst für gemeinsame Gruppenaufgaben eingeführt.
 So konnten Noten, Kalender und Stundenplan ihre bisherige lokale Kerndatenbank weiterverwenden.
 Die zusätzliche lokale Kollaborationsdatenbank begrenzte den Umfang der Umstellung, brachte aber zusätzlichen Pflegeaufwand mit sich.
 Eine ähnliche Abwägung entstand bei den Schnittstellen.
-Der IPC-Codegenerator hält Typen, Eingabevalidierungen und Aufrufe auf demselben Stand, muss dafür aber selbst gepflegt werden.
-Für die synchronisierten Studiengruppen kam neben dem OpenAPI-Vertrag ein manuell typisierter Schnittstellenvertrag für das Kollaborationsfeature hinzu.
+Der IPC-Codegenerator verwendet OpenAPI als Vertragsformat für IPC, obwohl die Spezifikation HTTP-Schnittstellen beschreibt @OpenApi310.
+HTTP-Methoden und URI-Pfade dienen dabei als Metadaten; Fehler werden über `ApiResult` statt über HTTP-Antworten übertragen.
+
+Der Generator unterstützt nur den im Demonstrator benötigten Teil der Spezifikation.
+Rekursive Schemadefinitionen und tief verschachtelte `oneOf`-Vereinigungen werden nicht aufgelöst, sondern bei der Generierung als Fehler abgewiesen.
+
+Die gemeinsame Generierung von Typen, Eingabevalidierungen und Aufrufen vermeidet deren manuelle Abstimmung.
+Dafür muss der eigene Generator bei Änderungen der unterstützten Spezifikation oder der Zielbibliotheken mitgepflegt werden.
+Für die synchronisierten Studiengruppen kam neben dem OpenAPI-Vertrag ein manuell typisierter Schnittstellenvertrag hinzu.
 
 == Wissenschaftlicher und praktischer Beitrag des Migrationspfads <sec:discussion-contribution>
 
